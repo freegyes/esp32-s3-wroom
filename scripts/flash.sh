@@ -5,7 +5,7 @@
 set -e
 
 PROJECT_NAME="$1"
-PORT="${2:-/dev/tty.usbserial-*}"
+PORT="${2:-/dev/tty.usbmodem*}"
 
 if [ -z "$PROJECT_NAME" ]; then
     echo "Usage: $0 <project_name> [port]"

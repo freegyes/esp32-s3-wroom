@@ -28,10 +28,19 @@ Before working with projects, activate the environment:
 get_idf
 ```
 
+## Projects
+
+| Project | Description |
+|---------|-------------|
+| [hello-world](projects/hello-world/) | Minimal test project to verify toolchain and serial communication |
+| [wifi-test](projects/wifi-test/) | WiFi connectivity and internet access test |
+
 ## Project Structure
 
 ```
 ├── projects/           # Mini-projects (each is a standalone ESP-IDF project)
+│   ├── hello-world/    # Basic serial output test
+│   ├── wifi-test/      # WiFi + internet connectivity test
 │   └── <project>/
 │       ├── main/
 │       ├── CMakeLists.txt
@@ -52,12 +61,6 @@ cd projects/blink
 idf.py set-target esp32s3
 idf.py build
 idf.py -p /dev/tty.usbmodem* flash monitor
-```
-
-Or use helper scripts:
-```bash
-./scripts/build.sh blink
-./scripts/flash.sh blink
 ```
 
 ## Hardware Reference

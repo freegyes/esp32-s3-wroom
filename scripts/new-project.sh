@@ -65,29 +65,18 @@ sed -i '' "s/PROJECT_NAME_PLACEHOLDER/$PROJECT_NAME/" "$PROJECT_DIR/main/main.c"
 cat > "$PROJECT_DIR/README.md" << EOF
 # $PROJECT_NAME
 
-## Description
-
-TODO: Describe what this project does.
+Description of what this project does.
 
 ## Hardware Requirements
 
 - ESP32-S3-WROOM-1-N16R8-M
-
-## Pin Connections
-
-TODO: List pin connections if applicable.
 
 ## Build & Flash
 
 \`\`\`bash
 cd projects/$PROJECT_NAME
 idf.py build
-idf.py -p /dev/tty.usbserial-* flash monitor
-\`\`\`
-
-Or from the root directory:
-\`\`\`bash
-./scripts/flash.sh $PROJECT_NAME
+idf.py -p /dev/tty.usbmodem* flash monitor
 \`\`\`
 EOF
 

@@ -51,7 +51,7 @@ get_idf
 cd projects/blink
 idf.py set-target esp32s3
 idf.py build
-idf.py -p /dev/tty.usbserial-* flash monitor
+idf.py -p /dev/tty.usbmodem* flash monitor
 ```
 
 Or use helper scripts:

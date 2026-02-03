@@ -18,7 +18,7 @@ idf.py build
 
 ### Flash and monitor
 ```bash
-idf.py -p /dev/tty.usbserial-* flash monitor
+idf.py -p /dev/tty.usbmodem* flash monitor
 ```
 
 ### Create new project

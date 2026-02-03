@@ -30,10 +30,11 @@ get_idf
 
 ## Projects
 
-| Project | Description |
-|---------|-------------|
-| [hello-world](projects/hello-world/) | Minimal test project to verify toolchain and serial communication |
-| [wifi-test](projects/wifi-test/) | WiFi connectivity and internet access test |
+| Project | Description | Status |
+|---------|-------------|--------|
+| [hello-world](projects/hello-world/) | Minimal test - verifies toolchain and serial communication | ✅ Working |
+| [wifi-test](projects/wifi-test/) | WiFi connectivity and internet access test | ✅ Working |
+| [rotary-encoder](projects/rotary-encoder/) | EC11B rotary encoder with push button (PCNT driver) | ⚠️ Wiring pending |
 
 ## Project Structure
 
@@ -41,10 +42,8 @@ get_idf
 ├── projects/           # Mini-projects (each is a standalone ESP-IDF project)
 │   ├── hello-world/    # Basic serial output test
 │   ├── wifi-test/      # WiFi + internet connectivity test
-│   └── <project>/
-│       ├── main/
-│       ├── CMakeLists.txt
-│       └── README.md
+│   ├── rotary-encoder/ # EC11B rotary encoder input
+│   └── ...
 ├── components/         # Shared ESP-IDF components
 ├── shared/             # Shared utilities/modules
 └── scripts/            # Helper scripts

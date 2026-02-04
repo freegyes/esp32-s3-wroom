@@ -8,9 +8,9 @@
 
 static const char *TAG = "rotary-encoder";
 
-#define ENCODER_S1_PIN   GPIO_NUM_4
-#define ENCODER_S2_PIN   GPIO_NUM_5
-#define ENCODER_KEY_PIN  GPIO_NUM_6
+#define ENCODER_S1_PIN   GPIO_NUM_6
+#define ENCODER_S2_PIN   GPIO_NUM_7
+#define ENCODER_KEY_PIN  GPIO_NUM_8
 
 static pcnt_unit_handle_t pcnt_unit = NULL;
 static QueueHandle_t button_queue = NULL;
@@ -36,7 +36,14 @@ static void button_task(void *arg)
 
 static void init_encoder(void)
 {
-    ESP_LOGI(TAG, "Initializing rotary encoder on S1=%d, S2=%d", ENCODER_S1_PIN, ENCODER_S2_PIN);
+    gpio_config_t io_conf = {
+        .intr_type = GPIO_INTR_DISABLE,
+        .mode = GPIO_MODE_INPUT,
+        .pin_bit_mask = (1ULL << ENCODER_S1_PIN) | (1ULL << ENCODER_S2_PIN),
+        .pull_up_en = GPIO_PULLUP_ENABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+    };
+    ESP_ERROR_CHECK(gpio_config(&io_conf));
 
     pcnt_unit_config_t unit_config = {
         .high_limit = 100,
@@ -80,8 +87,6 @@ static void init_encoder(void)
 
 static void init_button(void)
 {
-    ESP_LOGI(TAG, "Initializing button on Key=%d", ENCODER_KEY_PIN);
-
     gpio_config_t io_conf = {
         .intr_type = GPIO_INTR_NEGEDGE,
         .mode = GPIO_MODE_INPUT,
@@ -108,16 +113,17 @@ void app_main(void)
     init_button();
 
     int last_count = 0;
+
     while (1) {
         int count;
         ESP_ERROR_CHECK(pcnt_unit_get_count(pcnt_unit, &count));
-        
+
         if (count != last_count) {
             int delta = count - last_count;
             ESP_LOGI(TAG, "Encoder: %d (delta: %+d)", count, delta);
             last_count = count;
         }
-        
+
         vTaskDelay(pdMS_TO_TICKS(10));
     }
 }

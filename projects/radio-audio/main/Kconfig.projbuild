@@ -1,0 +1,22 @@
+menu "Radio Audio Configuration"
+
+    config WIFI_SSID
+        string "WiFi SSID"
+        default ""
+        help
+            SSID (network name) to connect to.
+
+    config WIFI_PASSWORD
+        string "WiFi Password"
+        default ""
+        help
+            WiFi password (WPA or WPA2).
+
+    config RADIO_STREAM_URL
+        string "Radio Stream URL"
+        default "http://stream.radioparadise.com/mp3-128"
+        help
+            URL of the internet radio stream. Use MP3 streams for best compatibility.
+            AAC streams are not supported by the built-in decoder.
+
+endmenu

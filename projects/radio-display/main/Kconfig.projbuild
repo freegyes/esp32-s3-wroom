@@ -1,0 +1,23 @@
+menu "Radio Display Configuration"
+
+    config WIFI_SSID
+        string "WiFi SSID"
+        default ""
+        help
+            SSID (network name) to connect to.
+
+    config WIFI_PASSWORD
+        string "WiFi Password"
+        default ""
+        help
+            WiFi password (WPA or WPA2).
+
+    config RADIO_STREAM_URL
+        string "Radio Stream URL"
+        default "http://stream.radioparadise.com/aac-320"
+        help
+            URL of the internet radio stream. Use MP3 or AAC streams
+            for ICY metadata support (station name, now playing info).
+            Ogg streams typically don't provide ICY metadata.
+
+endmenu
